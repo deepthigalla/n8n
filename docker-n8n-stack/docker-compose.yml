@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=UTC
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=admin
+      - N8N_BASIC_AUTH_PASSWORD=admin123
+    volumes:
+      - n8n_data:/home/node/.n8n
+    restart: unless-stopped
+
+  devtools:
+    build: ./devtools
+    container_name: devtools
+    tty: true
+    volumes:
+      - ./devtools:/workspace
+    working_dir: /workspace
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=PUT_YOUR_TUNNEL_TOKEN_HERE
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
