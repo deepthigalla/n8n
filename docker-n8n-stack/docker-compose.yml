@@ -29,7 +29,7 @@ services:
     container_name: cloudflared
     command: tunnel run
     environment:
-      - TUNNEL_TOKEN=PUT_YOUR_TUNNEL_TOKEN_HERE
+      - yzuCEDBdup0BULhXfVub3bnoTuvDU-5OGO45wfWI
     restart: unless-stopped
 
 volumes:
